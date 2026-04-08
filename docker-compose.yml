@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    container_name: hcnsec-web
+    restart: always
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+    environment:
+      - JWT_SECRET=hcnsec_prod_secret_2024_x9k2m
+      - NODE_ENV=production

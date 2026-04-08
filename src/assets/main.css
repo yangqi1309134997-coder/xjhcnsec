@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Theme CSS Variables ===== */
+:root {
+  --color-primary: #06b6d4;
+  --color-primary-light: #22d3ee;
+  --color-primary-dark: #0891b2;
+  --color-accent: #3b82f6;
+  --color-accent-light: #60a5fa;
+  --color-accent-dark: #2563eb;
+  --color-bg: #0f172a;
+  --color-bg-secondary: #1e293b;
+  --color-bg-card: #1e293b;
+  --color-text: #ffffff;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-border: #334155;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --gradient-primary: linear-gradient(135deg, #06b6d4, #3b82f6);
+  --gradient-hero: linear-gradient(-45deg, #0f172a, #1e3a5f, #0c2340, #0f172a);
+  --radius: 12px;
+  --shadow: 0 4px 6px -1px rgba(0,0,0,0.3);
+}
+
+/* ===== Theme-Aware Utility Classes ===== */
+/* These classes USE CSS variables so theme switching works */
+
+/* Backgrounds */
+.t-bg { background-color: var(--color-bg); }
+.t-bg-secondary { background-color: var(--color-bg-secondary); }
+.t-bg-card { background-color: var(--color-bg-card); }
+.t-bg-primary { background-color: var(--color-primary); }
+.t-bg-primary-light { background-color: var(--color-primary-light); }
+.t-bg-accent { background-color: var(--color-accent); }
+
+/* Text colors */
+.t-text { color: var(--color-text); }
+.t-text-secondary { color: var(--color-text-secondary); }
+.t-text-muted { color: var(--color-text-muted); }
+.t-text-primary { color: var(--color-primary); }
+.t-text-accent { color: var(--color-accent); }
+
+/* Borders */
+.t-border { border-color: var(--color-border); }
+.t-border-primary { border-color: var(--color-primary); }
+
+/* Gradients */
+.t-gradient { background: var(--gradient-primary); }
+.t-gradient-hero { background: var(--gradient-hero); }
+
+/* Gradient text */
+.t-gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hero animated gradient - uses theme variable */
+.t-animated-gradient {
+  background: var(--gradient-hero);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+/* Glow */
+.t-glow {
+  box-shadow: 0 0 20px color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+.t-glow-text {
+  text-shadow: 0 0 10px color-mix(in srgb, var(--color-primary) 50%, transparent);
+}
+.t-glow-btn:hover {
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+/* Glass */
+.t-glass {
+  background: color-mix(in srgb, var(--color-text) 5%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+}
+
+/* Button with theme gradient */
+.t-btn {
+  background: var(--gradient-primary);
+  color: var(--color-text);
+  font-weight: 600;
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+}
+.t-btn:hover {
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--color-primary) 25%, transparent);
+  transform: translateY(-1px);
+}
+
+/* Section backgrounds */
+.t-section-dark {
+  background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-secondary) 100%);
+  color: var(--color-text);
+}
+.t-section-light {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-text) 3%, var(--color-text)) 0%, var(--color-text) 100%);
+}
+
+/* Card */
+.t-card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.t-card-light {
+  background-color: var(--color-text);
+  border: 1px solid color-mix(in srgb, var(--color-text-muted) 15%, transparent);
+  border-radius: var(--radius);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* ===== Base Styles ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans SC', 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Light/dark body theme overrides */
+body.theme-light {
+  background: #ffffff;
+  color: var(--color-bg);
+}
+body.theme-dark {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* ===== Transitions & Animations ===== */
+.page-enter-active, .page-leave-active { transition: opacity 0.3s ease, transform 0.3s ease; }
+.page-enter-from { opacity: 0; transform: translateY(10px); }
+.page-leave-to { opacity: 0; transform: translateY(-10px); }
+
+/* Float animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-fade-in { animation: fadeIn 0.6s ease-out; }
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Card hover */
+.card-hover { transition: all 0.3s ease; }
+.card-hover:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+
+/* Cyber grid */
+.cyber-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-primary) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 3%, transparent) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-title { font-size: 2rem !important; }
+  .hero-subtitle { font-size: 1rem !important; }
+}
+
+/* Video player */
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.video-container iframe,
+.video-container video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Banner video */
+.banner-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
