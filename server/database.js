@@ -283,7 +283,7 @@ const defaultSettings = {
   'train_adv_3_desc': '搭建全真模拟靶场和竞赛环境，学以致用',
   // SEO
   'seo_keywords': '网络安全,信息安全,软件开发,网站开发,校企合作,职业技能培训,新疆',
-  'seo_description': '新疆幻城网安科技有限责任公司 - 专业网络安全服务商'
+  'seo_description': '新疆幻城网安科技有限责任公司网络安全企业官网V1.0 - 专业网络安全服务商'
 }
 
 const insertSetting = db.prepare('INSERT OR IGNORE INTO site_settings (key, value) VALUES (?, ?)')

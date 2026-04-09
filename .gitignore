@@ -5,3 +5,6 @@ uploads/
 .env
 *.log
 .claude/
+*.db-shm
+*.db-wal
+package-lock.json
