@@ -27,6 +27,7 @@
 
 **开源仓库：** [https://github.com/yangqi1309134997-coder/xjhcnsec](https://github.com/yangqi1309134997-coder/xjhcnsec)
 
+**官方qq群：** 253193620（问题反馈请加）
 ---
 
 ## 功能特性
